@@ -1,0 +1,813 @@
+@import 'tailwindcss' source('../');
+
+/* ============================================================
+   INJUSTICE MOBILE MODS — "Neon Noir" design system
+   Dark Gotham/Metropolis nightscape · electric blue + violet
+   primaries · gold premium accents · rarity glow language.
+   ============================================================ */
+
+@theme {
+  /* --- Core palette --- */
+  --color-ink: #05060e; /* page base, deep night */
+  --color-ink-2: #0a0d1c; /* raised surface */
+  --color-ink-3: #11152b; /* card surface */
+  --color-haze: #1b2142; /* borders / dividers */
+
+  --color-neon: #2bd6ff; /* electric blue primary */
+  --color-neon-deep: #0a84c7;
+  --color-violet: #8b5cff; /* arcane violet */
+  --color-violet-deep: #5b2bd6;
+  --color-magenta: #ff3d8b;
+  --color-gold: #f5c542; /* premium / deals */
+  --color-gold-deep: #b8860b;
+
+  --color-mist: #aab4e0; /* muted text */
+  --color-mist-dim: #6b76a8;
+
+  /* --- Rarity tiers (cards, prices, badges) --- */
+  --color-rarity-bronze: #cd7f32;
+  --color-rarity-silver: #c7d0e0;
+  --color-rarity-gold: #f5c542;
+  --color-rarity-platinum: #57e0c8;
+  --color-rarity-diamond: #4db5ff;
+
+  /* ==========================================================
+     GOD-FORGE / Mythic — the active direction.
+     Obsidian + bronze + molten gold · runic/engraved ·
+     restrained heat (molten only where metal is hot) ·
+     blued-steel oxidation as the ONLY honest cool tone.
+     ========================================================== */
+  --color-forge-black: #0a0807; /* page */
+  --color-soot: #14110e;
+  --color-iron: #1c1814; /* panel base */
+  --color-slag: #2a2420; /* raised */
+  --color-ash-iron: #3a332c; /* hairlines */
+
+  --color-gunmetal: #4b4843;
+  --color-steel: #7d7a73;
+  --color-steel-hi: #b8b2a6;
+
+  --color-bronze-deep: #6e4a1e;
+  --color-bronze: #a06a2c;
+  --color-brass: #c9a24b;
+  --color-gold: #e8b33d; /* molten gold — premium accent (overrides above) */
+  --color-gold-pale: #f2d27a;
+
+  --color-ember-deep: #6e1a0e;
+  --color-ember: #c23a12;
+  --color-orange: #f2641b;
+  --color-straw: #f7a53b;
+  --color-whitehot: #ffe7c2;
+
+  --color-patina: #2e4a57; /* blued-steel oxidation — only cool tone */
+  --color-plum: #5b3a57;
+
+  --color-bone: #ece3d2; /* primary text */
+  --color-parchment: #d8cdb4;
+  --color-ash: #9a9387; /* muted text */
+  --color-muted: #6b655b; /* dim text */
+
+  /* --- Type --- */
+  --font-engrave: 'Cinzel', 'Trajan Pro', 'Times New Roman', serif;
+  --font-display: 'Oswald', 'Arial Narrow', sans-serif;
+  --font-mono: 'Space Mono', ui-monospace, 'SFMono-Regular', monospace;
+  --font-body: 'Inter', system-ui, sans-serif;
+
+  /* --- Motion --- */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-forge: cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-haze);
+  }
+
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  html,
+  body {
+    @apply bg-forge-black text-bone;
+    font-family: var(--font-body);
+    min-height: 100%;
+  }
+
+  /* Page-wide ambient: faint forge-pit glow below, gold cast above. */
+  body {
+    background-color: var(--color-forge-black);
+    background-image:
+      radial-gradient(
+        140% 90% at 50% 122%,
+        rgba(242, 100, 27, 0.07) 0%,
+        rgba(110, 26, 14, 0.05) 28%,
+        transparent 62%
+      ),
+      radial-gradient(
+        80% 50% at 50% -12%,
+        rgba(201, 162, 75, 0.05) 0%,
+        transparent 60%
+      );
+    background-attachment: fixed;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-engrave);
+    letter-spacing: 0.01em;
+  }
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  ::selection {
+    background: var(--color-gold);
+    color: var(--color-forge-black);
+  }
+
+  .using-mouse * {
+    outline: none !important;
+  }
+
+  /* Themed scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-soot);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(var(--color-bronze-deep), var(--color-ember-deep));
+    border-radius: 999px;
+    border: 2px solid var(--color-ink);
+  }
+}
+
+/* ============================================================
+   Component utilities
+   ============================================================ */
+@layer components {
+  /* Glassmorphic panel over the city art */
+  .glass {
+    background: linear-gradient(
+      180deg,
+      rgba(28, 24, 20, 0.72),
+      rgba(16, 13, 11, 0.66)
+    );
+    backdrop-filter: blur(14px) saturate(120%);
+    -webkit-backdrop-filter: blur(14px) saturate(120%);
+    border: 1px solid rgba(154, 147, 135, 0.14);
+  }
+
+  .glass-strong {
+    background: linear-gradient(
+      180deg,
+      rgba(26, 21, 17, 0.92),
+      rgba(12, 9, 8, 0.88)
+    );
+    backdrop-filter: blur(20px) saturate(130%);
+    -webkit-backdrop-filter: blur(20px) saturate(130%);
+    border: 1px solid rgba(154, 147, 135, 0.16);
+  }
+
+  /* Neon text gradient for headlines */
+  .text-neon-gradient {
+    background: linear-gradient(
+      100deg,
+      var(--color-neon) 0%,
+      #b9e8ff 30%,
+      var(--color-violet) 70%,
+      var(--color-magenta) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    background-size: 200% auto;
+  }
+
+  .text-gold-gradient {
+    background: linear-gradient(100deg, #fff1c2, var(--color-gold) 50%, var(--color-gold-deep));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Glowing CTA button */
+  .btn-neon {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-ink);
+    background: linear-gradient(100deg, var(--color-neon), var(--color-violet));
+    border-radius: 0.6rem;
+    padding: 0.85rem 1.6rem;
+    box-shadow:
+      0 0 0 1px rgba(43, 214, 255, 0.4),
+      0 8px 30px -6px rgba(43, 214, 255, 0.5),
+      0 0 40px -8px rgba(139, 92, 255, 0.6);
+    transition: transform 0.25s var(--ease-out-expo), box-shadow 0.25s var(--ease-out-expo), filter 0.25s;
+  }
+  .btn-neon:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+    box-shadow:
+      0 0 0 1px rgba(43, 214, 255, 0.6),
+      0 12px 40px -6px rgba(43, 214, 255, 0.7),
+      0 0 60px -6px rgba(139, 92, 255, 0.8);
+  }
+  .btn-neon:active {
+    transform: translateY(0);
+  }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-mist);
+    border-radius: 0.6rem;
+    padding: 0.8rem 1.4rem;
+    border: 1px solid rgba(139, 153, 224, 0.22);
+    transition: color 0.2s, border-color 0.2s, background 0.2s;
+  }
+  .btn-ghost:hover {
+    color: #fff;
+    border-color: var(--color-neon);
+    background: rgba(43, 214, 255, 0.08);
+  }
+
+  /* Eyebrow / kicker label */
+  .kicker {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    letter-spacing: 0.32em;
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--color-neon);
+  }
+}
+
+/* ============================================================
+   Decorative effects + keyframes
+   ============================================================ */
+@layer utilities {
+  /* Film grain overlay (procedurally generated noise) */
+  .grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.05;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Subtle scanline sheen */
+  .scanlines::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.025) 0px,
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+    opacity: 0.4;
+  }
+
+  .glow-neon {
+    box-shadow: 0 0 30px -6px rgba(43, 214, 255, 0.55);
+  }
+  .glow-violet {
+    box-shadow: 0 0 30px -6px rgba(139, 92, 255, 0.55);
+  }
+  .glow-gold {
+    box-shadow: 0 0 30px -6px rgba(245, 197, 66, 0.5);
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+  .animate-shimmer {
+    animation: shimmer 6s linear infinite;
+  }
+  .animate-pulse-glow {
+    animation: pulse-glow 3.5s ease-in-out infinite;
+  }
+  .animate-drift-slow {
+    animation: drift 40s linear infinite;
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-12px);
+    }
+  }
+
+  @keyframes shimmer {
+    to {
+      background-position: 200% center;
+    }
+  }
+
+  @keyframes pulse-glow {
+    0%,
+    100% {
+      opacity: 0.55;
+      filter: brightness(1);
+    }
+    50% {
+      opacity: 1;
+      filter: brightness(1.25);
+    }
+  }
+
+  @keyframes drift {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-float,
+    .animate-shimmer,
+    .animate-pulse-glow,
+    .animate-drift-slow {
+      animation: none !important;
+    }
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* ============================================================
+   GOD-FORGE — component library
+   ============================================================ */
+@layer components {
+  /* --- Forged metal panel --- */
+  .forge-plate {
+    position: relative;
+    background: linear-gradient(177deg, #241e18 0%, #17130f 60%, #120e0b 100%);
+    border: 1px solid var(--color-ash-iron);
+    border-radius: 3px;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 235, 200, 0.06),
+      inset 0 0 0 1px rgba(0, 0, 0, 0.4),
+      inset 0 -28px 48px rgba(0, 0, 0, 0.45),
+      0 18px 40px -20px rgba(0, 0, 0, 0.9);
+  }
+  /* soot creeping in from the edges */
+  .forge-plate::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(
+      120% 120% at 50% 40%,
+      transparent 55%,
+      rgba(0, 0, 0, 0.55) 100%
+    );
+  }
+  .forge-plate-deep {
+    background: linear-gradient(177deg, #1a1511 0%, #0e0b09 100%);
+  }
+
+  /* --- Engraved inscription (chiselled into metal) --- */
+  .engrave {
+    color: var(--color-parchment);
+    text-shadow:
+      0 1px 0 rgba(0, 0, 0, 0.85),
+      0 -1px 0 rgba(255, 232, 194, 0.1);
+  }
+
+  .bronze-leaf {
+    background: linear-gradient(180deg, #f2d27a 0%, #c9a24b 38%, #8a5e26 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.7));
+  }
+
+  .gold-leaf {
+    background: linear-gradient(180deg, #fff0c4 0%, #e8b33d 48%, #9a6b1e 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.55));
+  }
+
+  /* The single "hot" word — molten black-body gradient + heat bloom */
+  .text-molten {
+    background: linear-gradient(
+      180deg,
+      #ffe7c2 0%,
+      #f7a53b 26%,
+      #f2641b 55%,
+      #c23a12 85%,
+      #6e1a0e 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 24px rgba(242, 100, 27, 0.38))
+      drop-shadow(0 1px 0 rgba(0, 0, 0, 0.5));
+  }
+
+  /* --- Struck-steel button (secondary) --- */
+  .btn-forge {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    font-family: var(--font-display);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--color-parchment);
+    padding: 0.9rem 1.8rem;
+    border-radius: 2px;
+    background: linear-gradient(180deg, #2c2722 0%, #19150f 100%);
+    border: 1px solid var(--color-ash-iron);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 235, 200, 0.08),
+      inset 0 -2px 5px rgba(0, 0, 0, 0.6),
+      0 2px 0 #000;
+    transition:
+      transform 0.12s var(--ease-forge),
+      box-shadow 0.22s ease,
+      color 0.22s ease;
+  }
+  /* molten outline, revealed on hover (metal heating up) */
+  .btn-forge::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: 2px;
+    padding: 1px;
+    background: linear-gradient(180deg, #f7a53b, #c23a12);
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+  .btn-forge:hover {
+    color: #fff;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 235, 200, 0.12),
+      0 0 26px -6px rgba(242, 100, 27, 0.55),
+      0 2px 0 #000;
+  }
+  .btn-forge:hover::before {
+    opacity: 1;
+  }
+  .btn-forge:active {
+    transform: translateY(2px);
+    box-shadow: inset 0 2px 7px rgba(0, 0, 0, 0.85);
+  }
+
+  /* --- Cast-gold button (primary) --- */
+  .btn-forge-gold {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: #20160a;
+    padding: 0.95rem 2rem;
+    border-radius: 2px;
+    background: linear-gradient(180deg, #f3d684 0%, #c9a24b 50%, #97681f 100%);
+    border: 1px solid var(--color-bronze-deep);
+    text-shadow: 0 1px 0 rgba(255, 245, 210, 0.45);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 246, 214, 0.6),
+      inset 0 -3px 5px rgba(110, 74, 30, 0.55),
+      0 2px 0 #000,
+      0 10px 30px -12px rgba(201, 162, 75, 0.5);
+    transition:
+      transform 0.12s var(--ease-forge),
+      box-shadow 0.22s ease,
+      filter 0.2s ease;
+  }
+  .btn-forge-gold:hover {
+    filter: brightness(1.07);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 246, 214, 0.7),
+      inset 0 -3px 5px rgba(110, 74, 30, 0.55),
+      0 2px 0 #000,
+      0 0 30px -6px rgba(242, 100, 27, 0.5),
+      0 14px 34px -12px rgba(201, 162, 75, 0.6);
+  }
+  .btn-forge-gold:active {
+    transform: translateY(2px);
+  }
+
+  /* --- Engraved brass nameplate --- */
+  .nameplate {
+    background: linear-gradient(180deg, #3a332c, #1f1a15);
+    border: 1px solid var(--color-bronze-deep);
+    border-radius: 2px;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 235, 200, 0.1),
+      0 2px 5px rgba(0, 0, 0, 0.5);
+  }
+
+  /* --- Struck proof-stamp roundel --- */
+  .proof-stamp {
+    display: grid;
+    place-items: center;
+    border: 2px solid var(--color-bronze);
+    border-radius: 50%;
+    color: var(--color-brass);
+    font-family: var(--font-mono);
+    letter-spacing: 0.08em;
+    text-align: center;
+    line-height: 1;
+    opacity: 0.9;
+    box-shadow: inset 0 0 0 3px rgba(110, 74, 30, 0.3);
+    background: radial-gradient(circle, rgba(201, 162, 75, 0.08), transparent 72%);
+  }
+
+  /* --- Rivet --- */
+  .rivet {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #948d80, #3a332c 60%, #120f0c);
+    box-shadow:
+      inset 0 0 0 1px rgba(0, 0, 0, 0.5),
+      0 1px 1px rgba(0, 0, 0, 0.7);
+  }
+
+  /* --- Runic divider --- */
+  .rune-rule {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+  }
+  .rune-rule::before,
+  .rune-rule::after {
+    content: '';
+    height: 1px;
+    flex: 1;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      var(--color-ash-iron) 25%,
+      var(--color-bronze-deep)
+    );
+  }
+  .rune-rule::after {
+    transform: scaleX(-1);
+  }
+
+  /* --- Molten tap-line --- */
+  .molten-line {
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      #6e1a0e 15%,
+      #f2641b 40%,
+      #f7a53b 50%,
+      #f2641b 60%,
+      #6e1a0e 85%,
+      transparent
+    );
+    background-size: 200% 100%;
+    box-shadow: 0 0 14px rgba(242, 100, 27, 0.5);
+  }
+
+  /* kicker / eyebrow in stamped mono */
+  .kicker-forge {
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.34em;
+    font-size: 0.7rem;
+    color: var(--color-brass);
+  }
+}
+
+/* ============================================================
+   GOD-FORGE — textures + motion
+   ============================================================ */
+@layer utilities {
+  /* Hammered / cast metal grain */
+  .tex-hammered {
+    background-color: var(--color-iron);
+    background-blend-mode: soft-light;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='h'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.5' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23h)' opacity='0.5'/%3E%3C/svg%3E");
+  }
+
+  /* Damascus watering pattern (stretched fractal noise) */
+  .tex-damascus {
+    background-color: var(--color-iron);
+    background-blend-mode: soft-light;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='280'%3E%3Cfilter id='d'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.008 0.05' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='0.55'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23d)'/%3E%3C/svg%3E");
+  }
+
+  /* Warm film grain (drop-in overlay; element must be position:relative) */
+  .grain-warm::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.06;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .glow-ember {
+    box-shadow: 0 0 30px -8px rgba(242, 100, 27, 0.5);
+  }
+  .glow-gold {
+    box-shadow: 0 0 30px -8px rgba(201, 162, 75, 0.45);
+  }
+
+  /* --- Forge motion --- */
+  .animate-spark {
+    animation: spark-rise 2.6s ease-out infinite;
+  }
+  .animate-ember {
+    animation: ember-breathe 3.6s ease-in-out infinite;
+  }
+  .animate-cool {
+    animation: cool-metal 1.7s var(--ease-forge) both;
+  }
+  .animate-molten {
+    animation: molten-flow 7s linear infinite;
+  }
+  .animate-haze {
+    animation: heat-haze 4.5s ease-in-out infinite;
+  }
+  .animate-stamp {
+    animation: stamp-in 0.55s var(--ease-forge) both;
+  }
+
+  @keyframes spark-rise {
+    0% {
+      transform: translateY(0) scale(1);
+      opacity: 0;
+    }
+    12% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(-130px) translateX(var(--spark-x, 8px)) scale(0.2);
+      opacity: 0;
+    }
+  }
+  @keyframes ember-breathe {
+    0%,
+    100% {
+      opacity: 0.78;
+      filter: brightness(1);
+    }
+    50% {
+      opacity: 1;
+      filter: brightness(1.22);
+    }
+  }
+  @keyframes cool-metal {
+    0% {
+      filter: brightness(2.4) saturate(1.7) contrast(1.1);
+    }
+    100% {
+      filter: brightness(1) saturate(1) contrast(1);
+    }
+  }
+  @keyframes molten-flow {
+    to {
+      background-position: 200% center;
+    }
+  }
+  @keyframes heat-haze {
+    0%,
+    100% {
+      transform: translateY(0) skewX(0deg);
+    }
+    50% {
+      transform: translateY(-1.5px) skewX(0.4deg);
+    }
+  }
+  @keyframes stamp-in {
+    0% {
+      transform: scale(1.45);
+      opacity: 0;
+      filter: blur(5px);
+    }
+    60% {
+      opacity: 1;
+    }
+    100% {
+      transform: scale(1);
+      opacity: 1;
+      filter: blur(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-spark,
+    .animate-ember,
+    .animate-cool,
+    .animate-molten,
+    .animate-haze,
+    .animate-stamp {
+      animation: none !important;
+    }
+  }
+}
+
+/* ============================================================
+   GOD-FORGE — form controls (outside @layer for pseudo-elements)
+   ============================================================ */
+.forge-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #4b3a1e, #6e1a0e 25%, #f2641b 65%, #f7a53b);
+  outline: none;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+.forge-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #f3d684, #c9a24b 58%, #8a5e26);
+  border: 2px solid #15110c;
+  box-shadow:
+    0 0 14px rgba(242, 100, 27, 0.6),
+    0 2px 4px rgba(0, 0, 0, 0.7);
+  cursor: pointer;
+  margin-top: -6px;
+}
+.forge-range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #f3d684, #c9a24b 58%, #8a5e26);
+  border: 2px solid #15110c;
+  box-shadow: 0 0 14px rgba(242, 100, 27, 0.6);
+  cursor: pointer;
+}
+.forge-range::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 999px;
+}
+.forge-range::-moz-range-track {
+  height: 8px;
+  border-radius: 999px;
+  background: transparent;
+}
+
+/* hide horizontal scrollbar on the weapon rack */
+.hide-scrollbar {
+  scrollbar-width: none;
+}
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
