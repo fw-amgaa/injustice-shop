@@ -1,4 +1,4 @@
-import * as React from 'react'
+import * as React from "react";
 import {
   motion,
   useMotionValue,
@@ -8,7 +8,7 @@ import {
   useTransform,
   AnimatePresence,
   type MotionValue,
-} from 'motion/react'
+} from "motion/react";
 import {
   CHARACTER_CARDS,
   CURRENCY_PRODUCTS,
@@ -16,7 +16,7 @@ import {
   formatPrice,
   formatStat,
   type CharacterCard,
-} from '~/data/catalog'
+} from "~/data/catalog";
 
 /* ============================================================
    THE CRUCIBLE — GOD-FORGE hero.
@@ -26,12 +26,12 @@ import {
    ============================================================ */
 
 /* Deterministic spark field (SSR-safe; seeded + rounded). */
-const r2 = (n: number) => Math.round(n * 100) / 100
+const r2 = (n: number) => Math.round(n * 100) / 100;
 const SPARKS = Array.from({ length: 30 }, (_, i) => {
   const rnd = (n: number) => {
-    const x = Math.sin((i + 1) * n * 12.9898) * 43758.5453
-    return x - Math.floor(x)
-  }
+    const x = Math.sin((i + 1) * n * 12.9898) * 43758.5453;
+    return x - Math.floor(x);
+  };
   return {
     left: r2(rnd(1) * 100),
     drift: r2((rnd(2) - 0.5) * 50),
@@ -39,42 +39,42 @@ const SPARKS = Array.from({ length: 30 }, (_, i) => {
     dur: r2(3 + rnd(4) * 4),
     size: r2(1 + rnd(5) * 2),
     warm: rnd(6) > 0.4,
-  }
-})
+  };
+});
 
 export function Hero() {
-  const reduce = useReducedMotion()
-  const ref = React.useRef<HTMLDivElement>(null)
+  const reduce = useReducedMotion();
+  const ref = React.useRef<HTMLDivElement>(null);
 
   // Mouse parallax (weighty springs)
-  const mx = useMotionValue(0)
-  const my = useMotionValue(0)
-  const sx = useSpring(mx, { stiffness: 50, damping: 20, mass: 0.8 })
-  const sy = useSpring(my, { stiffness: 50, damping: 20, mass: 0.8 })
+  const mx = useMotionValue(0);
+  const my = useMotionValue(0);
+  const sx = useSpring(mx, { stiffness: 50, damping: 20, mass: 0.8 });
+  const sy = useSpring(my, { stiffness: 50, damping: 20, mass: 0.8 });
 
   React.useEffect(() => {
-    if (reduce) return
+    if (reduce) return;
     const onMove = (e: MouseEvent) => {
-      const cx = window.innerWidth / 2
-      const cy = window.innerHeight / 2
-      mx.set((e.clientX - cx) / cx)
-      my.set((e.clientY - cy) / cy)
-    }
-    window.addEventListener('mousemove', onMove)
-    return () => window.removeEventListener('mousemove', onMove)
-  }, [mx, my, reduce])
+      const cx = window.innerWidth / 2;
+      const cy = window.innerHeight / 2;
+      mx.set((e.clientX - cx) / cx);
+      my.set((e.clientY - cy) / cy);
+    };
+    window.addEventListener("mousemove", onMove);
+    return () => window.removeEventListener("mousemove", onMove);
+  }, [mx, my, reduce]);
 
   const { scrollYProgress } = useScroll({
     target: ref,
-    offset: ['start start', 'end start'],
-  })
-  const glowY = useTransform(scrollYProgress, [0, 1], [0, 120])
-  const contentY = useTransform(scrollYProgress, [0, 1], [0, 90])
-  const contentFade = useTransform(scrollYProgress, [0, 0.85], [1, 0])
+    offset: ["start start", "end start"],
+  });
+  const glowY = useTransform(scrollYProgress, [0, 1], [0, 120]);
+  const contentY = useTransform(scrollYProgress, [0, 1], [0, 90]);
+  const contentFade = useTransform(scrollYProgress, [0, 0.85], [1, 0]);
 
-  const tiltX = useTransform(sy, [-1, 1], [7, -7])
-  const tiltY = useTransform(sx, [-1, 1], [-9, 9])
-  const glowX = useTransform(sx, [-1, 1], [-24, 24])
+  const tiltX = useTransform(sy, [-1, 1], [7, -7]);
+  const tiltY = useTransform(sx, [-1, 1], [-9, 9]);
+  const glowX = useTransform(sx, [-1, 1], [-24, 24]);
 
   return (
     <section
@@ -97,7 +97,7 @@ export function Hero() {
       {/* Fade base into the page */}
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-24 bg-gradient-to-t from-forge-black to-transparent" />
     </section>
-  )
+  );
 }
 
 /* ------------------------------------------------------------------ */
@@ -108,9 +108,9 @@ function ForgeBackdrop({
   glowY,
   reduce,
 }: {
-  glowX: MotionValue<number>
-  glowY: MotionValue<number>
-  reduce: boolean
+  glowX: MotionValue<number>;
+  glowY: MotionValue<number>;
+  reduce: boolean;
 }) {
   return (
     <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
@@ -146,11 +146,11 @@ function ForgeBackdrop({
                   left: `${s.left}%`,
                   width: s.size,
                   height: s.size,
-                  background: s.warm ? '#f7a53b' : '#c23a12',
+                  background: s.warm ? "#f7a53b" : "#c23a12",
                   boxShadow: `0 0 ${s.size * 4}px ${
-                    s.warm ? 'rgba(247,165,59,0.9)' : 'rgba(194,58,18,0.9)'
+                    s.warm ? "rgba(247,165,59,0.9)" : "rgba(194,58,18,0.9)"
                   }`,
-                  ['--spark-x' as string]: `${s.drift}px`,
+                  ["--spark-x" as string]: `${s.drift}px`,
                   animationDelay: `${s.delay}s`,
                   animationDuration: `${s.dur}s`,
                 } as React.CSSProperties
@@ -166,7 +166,7 @@ function ForgeBackdrop({
       {/* vignette */}
       <div className="absolute inset-0 bg-[radial-gradient(120%_120%_at_50%_40%,transparent_55%,rgba(0,0,0,0.6)_100%)]" />
     </div>
-  )
+  );
 }
 
 /* ------------------------------------------------------------------ */
@@ -176,7 +176,7 @@ function HeroCopy({ reduce }: { reduce: boolean }) {
   const container = {
     hidden: {},
     show: { transition: { staggerChildren: 0.1, delayChildren: 0.05 } },
-  }
+  };
   const item = {
     hidden: { opacity: 0, y: 22 },
     show: {
@@ -184,7 +184,7 @@ function HeroCopy({ reduce }: { reduce: boolean }) {
       y: 0,
       transition: { duration: 0.7, ease: [0.2, 0.9, 0.25, 1] as const },
     },
-  }
+  };
 
   return (
     <div className="relative flex">
@@ -209,9 +209,7 @@ function HeroCopy({ reduce }: { reduce: boolean }) {
           className="font-engrave text-6xl font-extrabold leading-[0.92] tracking-tight sm:text-7xl lg:text-8xl"
         >
           <span className="engrave block">ARM THE</span>
-          <span
-            className={`text-molten block ${reduce ? '' : 'animate-cool'}`}
-          >
+          <span className={`text-molten block ${reduce ? "" : "animate-cool"}`}>
             PANTHEON
           </span>
         </motion.h1>
@@ -221,8 +219,8 @@ function HeroCopy({ reduce }: { reduce: boolean }) {
           className="mt-6 max-w-md text-base leading-relaxed text-bone/85 sm:text-lg"
         >
           Elite character cards, mountains of currency, and end-game gear —
-          <span className="text-parchment"> forged to order</span> and
-          delivered fast. The arena does not forgive an under-built roster.
+          <span className="text-parchment"> forged to order</span> and delivered
+          fast. The arena does not forgive an under-built roster.
         </motion.p>
 
         <motion.div
@@ -243,9 +241,9 @@ function HeroCopy({ reduce }: { reduce: boolean }) {
           className="mt-11 flex flex-wrap items-center gap-x-7 gap-y-4"
         >
           {[
-            { value: '12,400+', label: 'Orders Forged' },
-            { value: '4.9 / 5', label: 'Smith Rating' },
-            { value: '< 10 min', label: 'Avg. Delivery' },
+            { value: "12,400+", label: "Orders Forged" },
+            { value: "4.9 / 5", label: "Smith Rating" },
+            { value: "< 10 min", label: "Avg. Delivery" },
           ].map((s, i) => (
             <React.Fragment key={s.label}>
               {i > 0 && <span className="h-9 w-px bg-ash-iron/70" />}
@@ -262,7 +260,7 @@ function HeroCopy({ reduce }: { reduce: boolean }) {
         </motion.div>
       </motion.div>
     </div>
-  )
+  );
 }
 
 /* ------------------------------------------------------------------ */
@@ -273,22 +271,22 @@ function SuspendedCard({
   tiltY,
   reduce,
 }: {
-  tiltX: MotionValue<number>
-  tiltY: MotionValue<number>
-  reduce: boolean
+  tiltX: MotionValue<number>;
+  tiltY: MotionValue<number>;
+  reduce: boolean;
 }) {
-  const cards = FEATURED_CARDS
-  const [index, setIndex] = React.useState(0)
+  const cards = FEATURED_CARDS;
+  const [index, setIndex] = React.useState(0);
 
   React.useEffect(() => {
     const id = window.setInterval(
       () => setIndex((i) => (i + 1) % cards.length),
       4600,
-    )
-    return () => window.clearInterval(id)
-  }, [cards.length])
+    );
+    return () => window.clearInterval(id);
+  }, [cards.length]);
 
-  const card = cards[index]
+  const card = cards[index];
 
   return (
     <div className="relative mx-auto w-full max-w-sm [perspective:1500px]">
@@ -299,13 +297,17 @@ function SuspendedCard({
         style={reduce ? undefined : { rotateX: tiltX, rotateY: tiltY }}
         className="relative [transform-style:preserve-3d]"
       >
-        <div className={reduce ? '' : 'animate-float'}>
+        <div className={reduce ? "" : "animate-float"}>
           <AnimatePresence mode="wait">
             <motion.div
               key={card.id}
-              initial={{ opacity: 0, y: 18, filter: 'brightness(2.6) blur(3px)' }}
-              animate={{ opacity: 1, y: 0, filter: 'brightness(1) blur(0px)' }}
-              exit={{ opacity: 0, y: -14, filter: 'brightness(0.3)' }}
+              initial={{
+                opacity: 0,
+                y: 18,
+                filter: "brightness(2.6) blur(3px)",
+              }}
+              animate={{ opacity: 1, y: 0, filter: "brightness(1) blur(0px)" }}
+              exit={{ opacity: 0, y: -14, filter: "brightness(0.3)" }}
               transition={{ duration: 0.55, ease: [0.2, 0.9, 0.25, 1] }}
             >
               <FeaturedForgedCard card={card} />
@@ -317,7 +319,7 @@ function SuspendedCard({
       {/* now-forging caption + selectors */}
       <div className="mt-7 flex items-center justify-between">
         <span className="font-mono text-[0.65rem] uppercase tracking-[0.22em] text-muted">
-          Now forging //{' '}
+          Now forging //{" "}
           <span className="text-brass">
             {card.version} {card.name}
           </span>
@@ -330,15 +332,15 @@ function SuspendedCard({
               onClick={() => setIndex(i)}
               className={`h-1.5 rounded-full transition-all duration-300 ${
                 i === index
-                  ? 'w-6 bg-gradient-to-r from-bronze to-gold'
-                  : 'w-1.5 bg-ash-iron hover:bg-steel'
+                  ? "w-6 bg-gradient-to-r from-bronze to-gold"
+                  : "w-1.5 bg-ash-iron hover:bg-steel"
               }`}
             />
           ))}
         </div>
       </div>
     </div>
-  )
+  );
 }
 
 function FeaturedForgedCard({ card }: { card: CharacterCard }) {
@@ -400,7 +402,7 @@ function FeaturedForgedCard({ card }: { card: CharacterCard }) {
       {/* price + cta */}
       <div className="mx-1 mt-4 flex items-center justify-between">
         <div className="flex items-baseline gap-2">
-          <span className="nameplate px-3 py-1 font-engrave text-lg font-bold gold-leaf">
+          <span className="nameplate px-3 py-1 font-engrave text-lg font-bold gold-leaf text-gold">
             {formatPrice(card.price)}
           </span>
           {card.compareAt && (
@@ -414,7 +416,7 @@ function FeaturedForgedCard({ card }: { card: CharacterCard }) {
         </button>
       </div>
     </div>
-  )
+  );
 }
 
 function Gauge({
@@ -422,9 +424,9 @@ function Gauge({
   value,
   pct,
 }: {
-  label: string
-  value: string
-  pct: number
+  label: string;
+  value: string;
+  pct: number;
 }) {
   return (
     <div className="rounded-sm border border-ash-iron/70 bg-forge-black/50 px-2.5 py-1.5">
@@ -441,14 +443,14 @@ function Gauge({
         />
       </div>
     </div>
-  )
+  );
 }
 
 /* ------------------------------------------------------------------ */
 /* Bottom — draggable weapon-rack rail                                  */
 /* ------------------------------------------------------------------ */
 function WeaponRack() {
-  const ref = useDragScroll()
+  const ref = useDragScroll();
 
   const items = React.useMemo(
     () => [
@@ -468,7 +470,7 @@ function WeaponRack() {
       })),
     ],
     [],
-  )
+  );
 
   return (
     <div className="absolute inset-x-0 bottom-0 z-10">
@@ -493,13 +495,13 @@ function WeaponRack() {
         ))}
       </div>
     </div>
-  )
+  );
 }
 
 function RackPlate({
   item,
 }: {
-  item: { id: string; image: string; name: string; sub: string; price: number }
+  item: { id: string; image: string; name: string; sub: string; price: number };
 }) {
   return (
     <a
@@ -526,57 +528,57 @@ function RackPlate({
         </div>
       </div>
     </a>
-  )
+  );
 }
 
 /* ------------------------------------------------------------------ */
 /* Shared bits                                                         */
 /* ------------------------------------------------------------------ */
 function useDragScroll() {
-  const ref = React.useRef<HTMLDivElement>(null)
+  const ref = React.useRef<HTMLDivElement>(null);
   React.useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    let down = false
-    let startX = 0
-    let startScroll = 0
-    let moved = false
+    const el = ref.current;
+    if (!el) return;
+    let down = false;
+    let startX = 0;
+    let startScroll = 0;
+    let moved = false;
     const onDown = (e: PointerEvent) => {
-      down = true
-      moved = false
-      startX = e.pageX
-      startScroll = el.scrollLeft
-      el.classList.add('cursor-grabbing')
-    }
+      down = true;
+      moved = false;
+      startX = e.pageX;
+      startScroll = el.scrollLeft;
+      el.classList.add("cursor-grabbing");
+    };
     const onMove = (e: PointerEvent) => {
-      if (!down) return
-      const dx = e.pageX - startX
-      if (Math.abs(dx) > 4) moved = true
-      el.scrollLeft = startScroll - dx
-    }
+      if (!down) return;
+      const dx = e.pageX - startX;
+      if (Math.abs(dx) > 4) moved = true;
+      el.scrollLeft = startScroll - dx;
+    };
     const onUp = () => {
-      down = false
-      el.classList.remove('cursor-grabbing')
-    }
+      down = false;
+      el.classList.remove("cursor-grabbing");
+    };
     // Prevent click navigation after a drag
     const onClick = (e: MouseEvent) => {
       if (moved) {
-        e.preventDefault()
-        e.stopPropagation()
+        e.preventDefault();
+        e.stopPropagation();
       }
-    }
-    el.addEventListener('pointerdown', onDown)
-    window.addEventListener('pointermove', onMove)
-    window.addEventListener('pointerup', onUp)
-    el.addEventListener('click', onClick, true)
+    };
+    el.addEventListener("pointerdown", onDown);
+    window.addEventListener("pointermove", onMove);
+    window.addEventListener("pointerup", onUp);
+    el.addEventListener("click", onClick, true);
     return () => {
-      el.removeEventListener('pointerdown', onDown)
-      window.removeEventListener('pointermove', onMove)
-      window.removeEventListener('pointerup', onUp)
-      el.removeEventListener('click', onClick, true)
-    }
-  }, [])
-  return ref
+      el.removeEventListener("pointerdown", onDown);
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerup", onUp);
+      el.removeEventListener("click", onClick, true);
+    };
+  }, []);
+  return ref;
 }
 
 function SparkButton({
@@ -584,30 +586,30 @@ function SparkButton({
   href,
   children,
 }: {
-  variant: 'gold' | 'steel'
-  href: string
-  children: React.ReactNode
+  variant: "gold" | "steel";
+  href: string;
+  children: React.ReactNode;
 }) {
   const [sparks, setSparks] = React.useState<
     { id: number; x: number; delay: number }[]
-  >([])
+  >([]);
 
   const burst = () => {
     const batch = Array.from({ length: 12 }, (_, i) => ({
       id: Date.now() + i,
       x: Math.round((Math.random() - 0.5) * 90),
       delay: Math.random() * 0.16,
-    }))
-    setSparks((s) => [...s, ...batch])
-    window.setTimeout(() => setSparks((s) => s.slice(batch.length)), 950)
-  }
+    }));
+    setSparks((s) => [...s, ...batch]);
+    window.setTimeout(() => setSparks((s) => s.slice(batch.length)), 950);
+  };
 
   return (
     <span className="relative inline-block">
       <a
         href={href}
         onClick={burst}
-        className={variant === 'gold' ? 'btn-forge-gold' : 'btn-forge'}
+        className={variant === "gold" ? "btn-forge-gold" : "btn-forge"}
       >
         {children}
       </a>
@@ -618,8 +620,8 @@ function SparkButton({
             className="absolute h-1 w-1 rounded-full bg-straw"
             style={
               {
-                boxShadow: '0 0 6px rgba(247,165,59,0.9)',
-                ['--spark-x' as string]: `${s.x}px`,
+                boxShadow: "0 0 6px rgba(247,165,59,0.9)",
+                ["--spark-x" as string]: `${s.x}px`,
                 animation: `spark-rise 0.85s ease-out ${s.delay}s both`,
               } as React.CSSProperties
             }
@@ -627,5 +629,5 @@ function SparkButton({
         ))}
       </span>
     </span>
-  )
+  );
 }
